@@ -1,0 +1,1939 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart School Management Portal</title>
+  <style>
+    :root {
+      --bg: #f7f3ff;
+      --panel: #ffffff;
+      --ink: #17202a;
+      --muted: #657386;
+      --line: #dce3ea;
+      --blue: #2764d8;
+      --pink: #d93d86;
+      --violet: #7b4df2;
+      --green: #188a56;
+      --red: #c53a3a;
+      --amber: #b56b12;
+      --teal: #0f7e89;
+      --soft-blue: #eaf1ff;
+      --soft-green: #e7f6ef;
+      --soft-red: #fdeceb;
+      --soft-amber: #fff4df;
+      --shadow: 0 18px 45px rgba(25, 38, 57, 0.09);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(circle at top left, rgba(217, 61, 134, 0.22), transparent 32%),
+        radial-gradient(circle at top right, rgba(39, 100, 216, 0.2), transparent 30%),
+        linear-gradient(135deg, #fff7d7 0%, #edf8ff 42%, #f9ecff 100%);
+      color: var(--ink);
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      background: linear-gradient(180deg, #122033 0%, #1f2b70 55%, #7b2d73 100%);
+      color: #fff;
+      padding: 24px 18px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #35c1a5, #3a7be8, #d93d86);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.18);
+    }
+
+    .brand-mark svg {
+      width: 25px;
+      height: 25px;
+      fill: none;
+      stroke: #fff;
+      stroke-width: 2.2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .brand strong {
+      display: block;
+      font-size: 17px;
+      line-height: 1.2;
+    }
+
+    .brand span {
+      color: #b6c5d8;
+      font-size: 12px;
+    }
+
+    .nav {
+      display: grid;
+      gap: 8px;
+    }
+
+    .nav a {
+      color: #dce7f5;
+      text-decoration: none;
+      padding: 11px 12px;
+      border-radius: 8px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .nav a:hover,
+    .nav a.active {
+      background: rgba(255, 255, 255, 0.11);
+      color: #fff;
+    }
+
+    .sidebar-note {
+      margin-top: auto;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 14px;
+      color: #cbd8e8;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .main {
+      min-width: 0;
+      padding: 24px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .topbar h1 {
+      margin: 0;
+      font-size: clamp(25px, 4vw, 38px);
+      line-height: 1.05;
+      letter-spacing: 0;
+    }
+
+    .topbar p {
+      margin: 8px 0 0;
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .hero-visual {
+      flex: 0 0 210px;
+      min-height: 112px;
+      border-radius: 8px;
+      background:
+        linear-gradient(rgba(18, 32, 51, 0.25), rgba(18, 32, 51, 0.25)),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 224'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop stop-color='%23f5d27b'/%3E%3Cstop offset='.55' stop-color='%237fd2bf'/%3E%3Cstop offset='1' stop-color='%237aa6ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='420' height='224' fill='url(%23a)'/%3E%3Crect x='38' y='38' width='118' height='148' rx='10' fill='%23fff' opacity='.85'/%3E%3Crect x='184' y='58' width='198' height='24' rx='12' fill='%23fff' opacity='.76'/%3E%3Crect x='184' y='100' width='156' height='24' rx='12' fill='%23fff' opacity='.76'/%3E%3Crect x='184' y='142' width='184' height='24' rx='12' fill='%23fff' opacity='.76'/%3E%3Ccircle cx='97' cy='88' r='28' fill='%232764d8' opacity='.85'/%3E%3Cpath d='M69 147c12-27 45-27 57 0' stroke='%232764d8' stroke-width='15' stroke-linecap='round' fill='none' opacity='.8'/%3E%3C/svg%3E");
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(130px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat {
+      color: #fff;
+      border: 0;
+      border-radius: 8px;
+      padding: 16px;
+      box-shadow: 0 12px 28px rgba(25, 38, 57, 0.13);
+    }
+
+    .stat:nth-child(1) { background: linear-gradient(135deg, #2764d8, #714cf1); }
+    .stat:nth-child(2) { background: linear-gradient(135deg, #14a36f, #0f7e89); }
+    .stat:nth-child(3) { background: linear-gradient(135deg, #e74767, #c53a3a); }
+    .stat:nth-child(4) { background: linear-gradient(135deg, #f59d22, #d66b14); }
+    .stat:nth-child(5) { background: linear-gradient(135deg, #d93d86, #7b4df2); }
+
+    .stat:hover {
+      transform: translateY(-3px);
+      transition: transform 160ms ease;
+    }
+
+    .stat small {
+      color: rgba(255, 255, 255, 0.82);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .stat strong {
+      font-size: 28px;
+      letter-spacing: 0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(320px, 0.65fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    .section {
+      background: linear-gradient(180deg, #ffffff, #fbfdff);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      overflow: hidden;
+    }
+
+    .section-header {
+      padding: 18px 18px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(90deg, rgba(39, 100, 216, 0.08), rgba(217, 61, 134, 0.08), rgba(24, 138, 86, 0.06));
+    }
+
+    .section h2 {
+      margin: 0;
+      font-size: 19px;
+    }
+
+    .section p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .section-body {
+      padding: 18px;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .input,
+    .select {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #fff;
+      padding: 0 12px;
+      color: var(--ink);
+    }
+
+    .btn {
+      min-height: 40px;
+      border-radius: 8px;
+      padding: 0 13px;
+      background: #ecf1f6;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--blue), var(--violet));
+      color: #fff;
+    }
+
+    .btn.success {
+      background: linear-gradient(135deg, var(--green), var(--teal));
+      color: #fff;
+    }
+
+    .btn.warn {
+      background: linear-gradient(135deg, var(--amber), var(--pink));
+      color: #fff;
+    }
+
+    .btn.danger,
+    .mini.delete {
+      background: linear-gradient(135deg, #e94764, #b92e45);
+      color: #fff;
+    }
+
+    .btn.icon {
+      width: 40px;
+      padding: 0;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 650px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+      font-size: 14px;
+    }
+
+    th {
+      color: var(--muted);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0;
+      background: #f8fafc;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .student {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 185px;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-weight: 800;
+      flex: 0 0 36px;
+    }
+
+    .student span {
+      color: var(--muted);
+      display: block;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      border-radius: 999px;
+      padding: 0 10px;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .badge.present,
+    .badge.paid,
+    .badge.sent,
+    .badge.pass {
+      color: var(--green);
+      background: var(--soft-green);
+    }
+
+    .badge.absent,
+    .badge.unpaid,
+    .badge.fail {
+      color: var(--red);
+      background: var(--soft-red);
+    }
+
+    .badge.due,
+    .badge.pending {
+      color: var(--amber);
+      background: var(--soft-amber);
+    }
+
+    .attendance-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mini {
+      min-height: 34px;
+      padding: 0 10px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      background: #eef3f8;
+      color: var(--ink);
+    }
+
+    .mini.present {
+      color: var(--green);
+      background: var(--soft-green);
+    }
+
+    .mini.absent {
+      color: var(--red);
+      background: var(--soft-red);
+    }
+
+    .feed {
+      display: grid;
+      gap: 12px;
+      max-height: 480px;
+      overflow: auto;
+    }
+
+    .notice {
+      border: 1px solid var(--line);
+      border-left: 4px solid var(--blue);
+      border-radius: 8px;
+      padding: 12px;
+      background: #fff;
+    }
+
+    .notice strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .notice p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
+    .notice time {
+      display: block;
+      margin-top: 8px;
+      color: #8b98a8;
+      font-size: 12px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(130px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .student-form {
+      grid-template-columns: repeat(5, minmax(125px, 1fr));
+    }
+
+    .form-grid .btn {
+      width: 100%;
+    }
+
+    .report-card {
+      border: 1px solid #cbdaf3;
+      border-radius: 12px;
+      overflow: hidden;
+      background:
+        linear-gradient(135deg, rgba(39, 100, 216, 0.06), transparent 35%),
+        linear-gradient(315deg, rgba(217, 61, 134, 0.07), transparent 34%),
+        #fff;
+      box-shadow: 0 18px 40px rgba(39, 100, 216, 0.12);
+    }
+
+    .report-top {
+      background: linear-gradient(120deg, #173b83, #7048e8 55%, #d93d86);
+      color: #fff;
+      padding: 24px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .report-top h3 {
+      margin: 0 0 5px;
+      font-size: 24px;
+    }
+
+    .report-top span {
+      color: #cbd8e8;
+      font-size: 13px;
+    }
+
+    .report-score {
+      text-align: right;
+      font-size: 38px;
+      font-weight: 900;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    .report-body {
+      padding: 22px;
+      display: grid;
+      gap: 15px;
+    }
+
+    .report-summary {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .report-summary div {
+      border-radius: 9px;
+      padding: 12px;
+      background: linear-gradient(135deg, #edf4ff, #f6efff);
+      color: #334565;
+      font-size: 13px;
+    }
+
+    .report-summary strong {
+      display: block;
+      color: #17202a;
+      font-size: 18px;
+      margin-top: 3px;
+    }
+
+    .progress-row {
+      display: grid;
+      grid-template-columns: 110px minmax(0, 1fr) 50px;
+      gap: 10px;
+      align-items: center;
+      font-size: 13px;
+    }
+
+    .bar {
+      height: 10px;
+      background: #e7edf4;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, #35c1a5, #2764d8);
+      border-radius: inherit;
+    }
+
+    .progress-row:nth-child(2) .bar span { background: linear-gradient(90deg, #f59d22, #d93d86); }
+    .progress-row:nth-child(3) .bar span { background: linear-gradient(90deg, #7b4df2, #2764d8); }
+    .progress-row:nth-child(4) .bar span { background: linear-gradient(90deg, #188a56, #35c1a5); }
+
+    .report-note {
+      margin: 2px 0 0;
+      padding: 13px;
+      border-radius: 9px;
+      color: #4d5d76;
+      line-height: 1.5;
+      background: #fff8e8;
+      border: 1px solid #f4daa0;
+    }
+
+    .marks-table thead th {
+      color: #fff;
+      background: linear-gradient(135deg, #2764d8, #7b4df2 55%, #d93d86);
+    }
+
+    .marks-table {
+      min-width: 1080px;
+    }
+
+    .marks-table tbody tr:nth-child(even) {
+      background: linear-gradient(90deg, #f4f8ff, #fff7fb);
+    }
+
+    .mark-value {
+      display: inline-grid;
+      min-width: 38px;
+      min-height: 30px;
+      place-items: center;
+      border-radius: 7px;
+      color: #23416f;
+      background: #edf4ff;
+      font-weight: 800;
+    }
+
+    .marks-table td:nth-child(3) .mark-value { background: #fff1f5; color: #b82f65; }
+    .marks-table td:nth-child(4) .mark-value { background: #eef9f3; color: #16764d; }
+    .marks-table td:nth-child(5) .mark-value { background: #fff6e6; color: #9b5d0e; }
+    .marks-table td:nth-child(6) .mark-value { background: #f2efff; color: #6543c2; }
+    .marks-table td:nth-child(7) .mark-value { background: #eaf9fa; color: #0f717a; }
+    .marks-table td:nth-child(8) .mark-value { background: #fff0eb; color: #aa4b2a; }
+
+    .subject-row {
+      border: 1px solid #e4eaf4;
+      border-left: 5px solid var(--subject-color);
+      border-radius: 9px;
+      padding: 11px 12px;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--subject-color) 8%, white), #fff);
+    }
+
+    .subject-row .bar span {
+      background: linear-gradient(90deg, var(--subject-color), #35c1a5);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .auth-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(217, 61, 134, 0.38), transparent 34%),
+        radial-gradient(circle at 85% 10%, rgba(53, 193, 165, 0.32), transparent 30%),
+        linear-gradient(135deg, #122033, #263c83 55%, #7b2d73);
+    }
+
+    .login-card {
+      width: min(420px, 100%);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.98);
+      padding: 28px;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.3);
+    }
+
+    .login-card h2 {
+      margin: 0;
+      font-size: 26px;
+    }
+
+    .login-card p {
+      color: var(--muted);
+      margin: 8px 0 20px;
+    }
+
+    .login-fields {
+      display: grid;
+      gap: 12px;
+    }
+
+    .login-error {
+      padding: 10px;
+      border-radius: 8px;
+      color: #a4263b;
+      background: var(--soft-red);
+      font-size: 13px;
+    }
+
+    .session-bar {
+      position: fixed;
+      z-index: 100;
+      right: 18px;
+      bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .admin-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr 150px auto;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .admin-password {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 10px;
+      margin: 18px 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+    }
+
+    .viewing-data {
+      display: inline-flex;
+      margin-bottom: 14px;
+      padding: 9px 12px;
+      border-radius: 8px;
+      color: #2854ad;
+      background: var(--soft-blue);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .empty {
+      color: var(--muted);
+      padding: 18px;
+      text-align: center;
+      border: 1px dashed var(--line);
+      border-radius: 8px;
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      .sidebar,
+      .topbar,
+      .stats,
+      .left-column,
+      .section-header .toolbar,
+      .nav {
+        display: none !important;
+      }
+
+      .app-shell,
+      .grid {
+        display: block;
+      }
+
+      .main {
+        padding: 0;
+      }
+
+      .right-column .section:not(#reports) {
+        display: none;
+      }
+
+      .section,
+      .report-card {
+        box-shadow: none;
+        border: 0;
+      }
+    }
+
+    @media (max-width: 1050px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        position: static;
+        height: auto;
+      }
+
+      .nav {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .sidebar-note {
+        margin-top: 0;
+      }
+
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-visual {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .main {
+        padding: 16px;
+      }
+
+      .topbar {
+        align-items: flex-start;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .nav {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .section-header {
+        display: grid;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .student-form {
+        grid-template-columns: 1fr;
+      }
+
+      .admin-form,
+      .admin-password {
+        grid-template-columns: 1fr;
+      }
+
+      .progress-row {
+        grid-template-columns: 92px minmax(0, 1fr) 42px;
+      }
+    }
+
+    @media (max-width: 460px) {
+      .stats {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        grid-template-columns: 1fr;
+      }
+
+      .brand strong {
+        font-size: 15px;
+      }
+
+      .report-top {
+        display: grid;
+      }
+
+      .report-score {
+        text-align: left;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-overlay" id="authOverlay">
+    <form class="login-card" id="loginForm">
+      <h2>Smart School Login</h2>
+      <p>Sign in to open your private school management dashboard.</p>
+      <div class="login-fields">
+        <input class="input" id="loginUsername" type="text" placeholder="Username" autocomplete="username" required>
+        <input class="input" id="loginPassword" type="password" placeholder="Password" autocomplete="current-password" required>
+        <div class="login-error hidden" id="loginError"></div>
+        <button class="btn primary" type="submit">Login</button>
+      </div>
+    </form>
+  </div>
+  <div class="session-bar hidden" id="sessionBar">
+    <span id="loggedInUserBadge"></span>
+    <button class="btn danger" id="logoutButton" type="button">Logout</button>
+  </div>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24">
+            <path d="M4 19V6.5A2.5 2.5 0 0 1 6.5 4H20v15H6.5A2.5 2.5 0 0 1 4 16.5"></path>
+            <path d="M8 8h8"></path>
+            <path d="M8 12h5"></path>
+          </svg>
+        </div>
+        <div>
+          <strong>Smart School Portal</strong>
+          <span>Attendance, fees, marks</span>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Main navigation">
+        <a class="active" href="#dashboard">Dashboard</a>
+        <a href="#students">Students</a>
+        <a href="#attendance">Attendance</a>
+        <a href="#fees">Fee Management</a>
+        <a href="#marks">Marks Portal</a>
+        <a href="#reports">Report Cards</a>
+        <a href="#notifications">Live Notifications</a>
+        <a href="#admin" id="adminNav">Admin Panel</a>
+      </nav>
+    </aside>
+
+    <main class="main" id="dashboard">
+      <header class="topbar">
+        <div>
+          <h1>Smart Attendance and School Management</h1>
+          <p>Manage daily attendance, automatic parent alerts, fee reminders, direct marks entry, and colorful report cards from one clean dashboard.</p>
+        </div>
+        <div class="hero-visual" role="img" aria-label="School dashboard illustration"></div>
+      </header>
+
+      <section class="stats" aria-label="Dashboard summary">
+        <div class="stat">
+          <small>Total Students</small>
+          <strong id="totalStudents">0</strong>
+        </div>
+        <div class="stat">
+          <small>Present Today</small>
+          <strong id="presentCount">0</strong>
+        </div>
+        <div class="stat">
+          <small>Absent Today</small>
+          <strong id="absentCount">0</strong>
+        </div>
+        <div class="stat">
+          <small>Pending Fees</small>
+          <strong id="pendingFees">0</strong>
+        </div>
+        <div class="stat">
+          <small>Alerts Sent</small>
+          <strong id="alertsSent">0</strong>
+        </div>
+      </section>
+
+      <div class="grid">
+        <div class="left-column">
+          <section class="section" id="students">
+            <div class="section-header">
+              <div>
+                <h2>Student Editor</h2>
+                <p>Add a new student or select an existing student to edit name, class, phone, and fee details.</p>
+              </div>
+              <div class="toolbar">
+                <button class="btn" id="newStudent" type="button">New Student</button>
+              </div>
+            </div>
+            <div class="section-body">
+              <form class="form-grid student-form" id="studentForm">
+                <select class="select" id="editStudentSelect" aria-label="Choose student to edit"></select>
+                <input class="input" id="editName" type="text" placeholder="Student name" required>
+                <input class="input" id="editRoll" type="text" placeholder="Roll number" required>
+                <input class="input" id="editClass" type="text" placeholder="Class" required>
+                <input class="input" id="editPhone" type="text" placeholder="Parent phone" required>
+                <input class="input" id="editFee" type="number" min="0" placeholder="Monthly fee" required>
+                <input class="input" id="editPaid" type="number" min="0" placeholder="Paid amount" required>
+                <select class="select" id="editAttendance" aria-label="Attendance status">
+                  <option value="Present">Present</option>
+                  <option value="Absent">Absent</option>
+                </select>
+                <button class="btn primary" type="submit">Save Student</button>
+                <button class="btn danger" id="deleteStudent" type="button">Delete Student</button>
+              </form>
+            </div>
+          </section>
+
+          <section class="section" id="attendance">
+            <div class="section-header">
+              <div>
+                <h2>Digital Attendance with Auto WhatsApp Alert</h2>
+                <p>Mark students present or absent. Absent marks create instant parent alerts in the live notification panel.</p>
+              </div>
+              <div class="toolbar">
+                <button class="btn success" id="markAllPresent" title="Mark every student present">Mark All Present</button>
+                <button class="btn warn" id="sendAbsentAlerts" title="Send alerts for absent students">Send Absent Alerts</button>
+              </div>
+            </div>
+            <div class="section-body table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Class</th>
+                    <th>Parent Phone</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="attendanceRows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="section" id="fees">
+            <div class="section-header">
+              <div>
+                <h2>Fee Management and Automatic Reminders</h2>
+                <p>Track paid, due, and unpaid fee records. Send reminder messages directly from the same panel.</p>
+              </div>
+              <button class="btn primary" id="sendFeeReminders">Send Fee Reminders</button>
+            </div>
+            <div class="section-body table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Student</th>
+                    <th>Monthly Fee</th>
+                    <th>Paid</th>
+                    <th>Balance</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="feeRows"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="section" id="marks">
+            <div class="section-header">
+              <div>
+                <h2>Direct Marks Portal</h2>
+                <p>Add simple test marks and generate report cards instantly.</p>
+              </div>
+            </div>
+            <div class="section-body">
+              <form class="form-grid" id="marksForm">
+                <select class="select" id="studentSelect" aria-label="Student"></select>
+                <input class="input" id="englishMarks" type="number" min="0" max="100" placeholder="English">
+                <input class="input" id="hindiMarks" type="number" min="0" max="100" placeholder="Hindi">
+                <input class="input" id="mathMarks" type="number" min="0" max="100" placeholder="Mathematics">
+                <input class="input" id="scienceMarks" type="number" min="0" max="100" placeholder="Science">
+                <input class="input" id="socialScienceMarks" type="number" min="0" max="100" placeholder="Social Science">
+                <input class="input" id="urduMarks" type="number" min="0" max="100" placeholder="Urdu">
+                <input class="input" id="sanskritMarks" type="number" min="0" max="100" placeholder="Sanskrit">
+                <button class="btn primary" type="submit">Save Marks</button>
+                <button class="btn" type="button" id="loadSampleMarks">Load Sample Marks</button>
+                <button class="btn" type="button" id="downloadPdf">Download PDF</button>
+              </form>
+              <div class="table-wrap">
+                <table class="marks-table">
+                  <thead>
+                    <tr>
+                      <th>Student</th>
+                      <th>English</th>
+                      <th>Hindi</th>
+                      <th>Math</th>
+                      <th>Science</th>
+                      <th>Social Science</th>
+                      <th>Urdu</th>
+                      <th>Sanskrit</th>
+                      <th>Total</th>
+                      <th>Grade</th>
+                    </tr>
+                  </thead>
+                  <tbody id="marksRows"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="right-column">
+          <section class="section" id="notifications">
+            <div class="section-header">
+              <div>
+                <h2>Live Notifications</h2>
+                <p>Attendance, fee, and report updates appear here in real time.</p>
+              </div>
+              <button class="btn icon" id="clearNotifications" title="Clear notifications" aria-label="Clear notifications">x</button>
+            </div>
+            <div class="section-body">
+              <div class="feed" id="notificationFeed"></div>
+            </div>
+          </section>
+
+          <section class="section" id="reports">
+            <div class="section-header">
+              <div>
+                <h2>Report Card Generator</h2>
+                <p>Select a student to preview a colorful academic report card.</p>
+              </div>
+              <div class="toolbar">
+                <select class="select" id="reportSelect" aria-label="Report student"></select>
+                <button class="btn primary" type="button" id="downloadPdfSide">Download PDF</button>
+              </div>
+            </div>
+            <div class="section-body" id="reportOutput"></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="section hidden" id="admin">
+        <div class="section-header">
+          <div>
+            <h2>Admin Panel - User Management</h2>
+            <p>Create users, manage passwords, view private user data, and control active sessions.</p>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="viewing-data" id="viewingDataNotice">Viewing data: admin</div>
+          <div class="admin-form">
+            <input class="input" id="newUserName" placeholder="New username">
+            <input class="input" id="newUserPass" type="password" placeholder="New password">
+            <select class="select" id="newUserRole">
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+            <button class="btn primary" id="createUserButton" type="button">Create User</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Username</th><th>Role</th><th>Status</th><th>Actions</th></tr></thead>
+              <tbody id="usersTableBody"></tbody>
+            </table>
+          </div>
+          <div class="admin-password">
+            <input class="input" id="currentAdminPass" type="password" placeholder="Current password">
+            <input class="input" id="newAdminPass" type="password" placeholder="New password">
+            <button class="btn success" id="changePasswordButton" type="button">Change My Password</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const initialStudents = [
+      { id: 1, name: "Ayaan Khan", roll: "R-101", className: "Class 6", phone: "+91 98765 43210", color: "#2764d8", attendance: "Present", fee: 3000, paid: 3000, marks: { english: 84, hindi: 81, math: 78, science: 88, socialScience: 82, urdu: 79, sanskrit: 86 } },
+      { id: 2, name: "Maya Sharma", roll: "R-102", className: "Class 6", phone: "+91 98765 43211", color: "#188a56", attendance: "Present", fee: 3000, paid: 1800, marks: { english: 92, hindi: 89, math: 87, science: 81, socialScience: 90, urdu: 84, sanskrit: 88 } },
+      { id: 3, name: "Rehan Ali", roll: "R-103", className: "Class 7", phone: "+91 98765 43212", color: "#0f7e89", attendance: "Absent", fee: 3500, paid: 0, marks: { english: 72, hindi: 76, math: 69, science: 74, socialScience: 71, urdu: 80, sanskrit: 68 } },
+      { id: 4, name: "Sara Malik", roll: "R-104", className: "Class 7", phone: "+91 98765 43213", color: "#b56b12", attendance: "Present", fee: 3500, paid: 3500, marks: { english: 89, hindi: 91, math: 94, science: 90, socialScience: 92, urdu: 87, sanskrit: 93 } },
+      { id: 5, name: "Kabir Verma", roll: "R-105", className: "Class 8", phone: "+91 98765 43214", color: "#c53a3a", attendance: "Absent", fee: 4200, paid: 2500, marks: { english: 61, hindi: 64, math: 58, science: 65, socialScience: 67, urdu: 70, sanskrit: 62 } }
+    ];
+
+    const subjects = [
+      { key: "english", label: "English", color: "#2764d8" },
+      { key: "hindi", label: "Hindi", color: "#d93d86" },
+      { key: "math", label: "Mathematics", color: "#188a56" },
+      { key: "science", label: "Science", color: "#e58a16" },
+      { key: "socialScience", label: "Social Science", color: "#7b4df2" },
+      { key: "urdu", label: "Urdu", color: "#0f7e89" },
+      { key: "sanskrit", label: "Sanskrit", color: "#c95332" }
+    ];
+
+    const API_BASE = window.location.protocol === "file:" ? "http://127.0.0.1:3002" : "";
+    let currentUser = JSON.parse(sessionStorage.getItem("school_current_user") || "null");
+    let currentSessionToken = sessionStorage.getItem("school_session_token") || "";
+    let selectedDataOwner = currentUser?.username || "";
+    let appUsers = [];
+    let students = [];
+    let notifications = [];
+
+    const attendanceRows = document.getElementById("attendanceRows");
+    const feeRows = document.getElementById("feeRows");
+    const marksRows = document.getElementById("marksRows");
+    const studentSelect = document.getElementById("studentSelect");
+    const editStudentSelect = document.getElementById("editStudentSelect");
+    const reportSelect = document.getElementById("reportSelect");
+    const reportOutput = document.getElementById("reportOutput");
+    const notificationFeed = document.getElementById("notificationFeed");
+    let editingStudentId = null;
+
+    async function apiPost(route, payload = {}) {
+      try {
+        const response = await fetch(`${API_BASE}${route}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok) throw new Error(result.error || "Server request failed");
+        return result;
+      } catch (error) {
+        if (error instanceof TypeError) {
+          throw new Error("Server is not running. Please start start-server.bat first.");
+        }
+        throw error;
+      }
+    }
+
+    function isAdmin() {
+      return currentUser?.role === "admin";
+    }
+
+    function escapeHtml(value) {
+      return String(value || "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        "\"": "&quot;",
+        "'": "&#39;"
+      })[character]);
+    }
+
+    async function saveState() {
+      if (!currentUser || !currentSessionToken) return;
+      try {
+        const result = await apiPost("/api/state", {
+          token: currentSessionToken,
+          targetUsername: isAdmin() ? selectedDataOwner : currentUser.username,
+          students,
+          notifications
+        });
+        selectedDataOwner = result.state.dataOwner;
+      } catch (error) {
+        if (error.message.includes("session")) logoutUser(false);
+        else console.error(error);
+      }
+    }
+
+    function applyServerState(state) {
+      if (!state) return;
+      selectedDataOwner = state.dataOwner || currentUser?.username || "";
+      students = Array.isArray(state.students) ? state.students.map(student => ({
+        ...student,
+        marks: normalizeMarks(student.marks)
+      })) : [];
+      notifications = Array.isArray(state.notifications) ? state.notifications : [];
+      editingStudentId = students[0]?.id || null;
+      document.getElementById("viewingDataNotice").textContent = `Viewing data: ${selectedDataOwner}`;
+      renderAll(false);
+    }
+
+    function applyAuthState() {
+      const loggedIn = Boolean(currentUser && currentSessionToken);
+      document.getElementById("authOverlay").classList.toggle("hidden", loggedIn);
+      document.getElementById("sessionBar").classList.toggle("hidden", !loggedIn);
+      document.getElementById("loggedInUserBadge").textContent = loggedIn ? `${currentUser.username} (${currentUser.role})` : "";
+      document.getElementById("adminNav").classList.toggle("hidden", !isAdmin());
+      document.getElementById("admin").classList.toggle("hidden", !isAdmin());
+      if (isAdmin()) renderUsers();
+    }
+
+    async function loginUser() {
+      const username = document.getElementById("loginUsername").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      const errorBox = document.getElementById("loginError");
+      try {
+        const result = await apiPost("/api/login", { username, password });
+        currentUser = result.user;
+        currentSessionToken = result.token;
+        selectedDataOwner = currentUser.username;
+        sessionStorage.setItem("school_current_user", JSON.stringify(currentUser));
+        sessionStorage.setItem("school_session_token", currentSessionToken);
+        errorBox.classList.add("hidden");
+        applyServerState(result.state);
+        applyAuthState();
+      } catch (error) {
+        errorBox.textContent = error.message;
+        errorBox.classList.remove("hidden");
+      }
+    }
+
+    async function logoutUser(callServer = true) {
+      if (callServer && currentSessionToken) {
+        try { await apiPost("/api/logout", { token: currentSessionToken }); } catch {}
+      }
+      currentUser = null;
+      currentSessionToken = "";
+      selectedDataOwner = "";
+      students = [];
+      notifications = [];
+      sessionStorage.removeItem("school_current_user");
+      sessionStorage.removeItem("school_session_token");
+      applyAuthState();
+    }
+
+    async function checkServerSession() {
+      if (!currentSessionToken) {
+        applyAuthState();
+        return;
+      }
+      try {
+        const result = await apiPost("/api/session", {
+          token: currentSessionToken,
+          targetUsername: isAdmin() ? selectedDataOwner : currentUser?.username
+        });
+        currentUser = result.user;
+        sessionStorage.setItem("school_current_user", JSON.stringify(currentUser));
+        const stateChanged =
+          result.state.dataOwner !== selectedDataOwner ||
+          JSON.stringify(result.state.students) !== JSON.stringify(students) ||
+          JSON.stringify(result.state.notifications) !== JSON.stringify(notifications);
+        if (stateChanged) applyServerState(result.state);
+        applyAuthState();
+      } catch {
+        logoutUser(false);
+      }
+    }
+
+    async function loadUsers() {
+      if (!isAdmin()) return;
+      const result = await apiPost("/api/users", { token: currentSessionToken });
+      appUsers = result.users || [];
+    }
+
+    async function renderUsers() {
+      if (!isAdmin()) return;
+      try {
+        await loadUsers();
+        document.getElementById("usersTableBody").innerHTML = appUsers.map(user => `
+          <tr>
+            <td><strong>${escapeHtml(user.username)}</strong></td>
+            <td>${user.role}</td>
+            <td><span class="badge ${user.active ? "present" : "pending"}">${user.active ? "Logged in" : "Offline"}</span></td>
+            <td>
+              <div class="toolbar">
+                <button class="mini" data-view-user="${encodeURIComponent(user.username)}">View Data</button>
+                <button class="mini" data-reset-user="${encodeURIComponent(user.username)}">Reset Password</button>
+                <button class="mini" data-logout-user="${encodeURIComponent(user.username)}">Logout</button>
+                ${user.username === currentUser.username ? "" : `<button class="mini delete" data-delete-user="${encodeURIComponent(user.username)}">Delete</button>`}
+              </div>
+            </td>
+          </tr>
+        `).join("");
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function createAppUser() {
+      try {
+        await apiPost("/api/users/create", {
+          token: currentSessionToken,
+          username: document.getElementById("newUserName").value.trim(),
+          password: document.getElementById("newUserPass").value,
+          role: document.getElementById("newUserRole").value
+        });
+        document.getElementById("newUserName").value = "";
+        document.getElementById("newUserPass").value = "";
+        await renderUsers();
+        alert("User created successfully.");
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function changeMyPassword() {
+      try {
+        await apiPost("/api/users/change-password", {
+          token: currentSessionToken,
+          currentPassword: document.getElementById("currentAdminPass").value,
+          newPassword: document.getElementById("newAdminPass").value
+        });
+        document.getElementById("currentAdminPass").value = "";
+        document.getElementById("newAdminPass").value = "";
+        alert("Password changed successfully.");
+      } catch (error) {
+        alert(error.message);
+      }
+    }
+
+    async function viewUserData(username) {
+      const result = await apiPost("/api/session", {
+        token: currentSessionToken,
+        targetUsername: username
+      });
+      applyServerState(result.state);
+      location.hash = "#dashboard";
+    }
+
+    async function resetUserPassword(username) {
+      const newPassword = prompt(`Enter a new password for ${username}:`);
+      if (!newPassword) return;
+      await apiPost("/api/users/reset", { token: currentSessionToken, username, newPassword });
+      alert("Password reset successfully.");
+    }
+
+    async function forceLogoutUser(username) {
+      await apiPost("/api/users/force-logout", { token: currentSessionToken, username });
+      await renderUsers();
+    }
+
+    async function deleteAppUser(username) {
+      if (!confirm(`Delete user ${username} and all of their school data?`)) return;
+      await apiPost("/api/users/delete", { token: currentSessionToken, username });
+      if (selectedDataOwner === username) {
+        selectedDataOwner = currentUser.username;
+        await viewUserData(currentUser.username);
+      }
+      await renderUsers();
+    }
+
+    function makeNotification(title, message, type) {
+      return {
+        id: Date.now() + Math.random(),
+        title,
+        message,
+        type,
+        time: new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "short" })
+      };
+    }
+
+    function addNotification(title, message, type = "sent") {
+      notifications.unshift(makeNotification(title, message, type));
+      notifications = notifications.slice(0, 12);
+      saveState();
+      renderNotifications();
+      renderStats();
+    }
+
+    function initials(name) {
+      return name.split(" ").map(part => part[0]).join("").slice(0, 2).toUpperCase();
+    }
+
+    function feeStatus(student) {
+      const balance = student.fee - student.paid;
+      if (balance <= 0) return "Paid";
+      if (student.paid > 0) return "Due";
+      return "Unpaid";
+    }
+
+    function gradeFromPercent(percent) {
+      if (percent >= 90) return "A+";
+      if (percent >= 80) return "A";
+      if (percent >= 70) return "B";
+      if (percent >= 60) return "C";
+      if (percent >= 50) return "D";
+      return "Needs Improvement";
+    }
+
+    function totalMarks(marks) {
+      return subjects.reduce((total, subject) => total + Number(marks?.[subject.key] || 0), 0);
+    }
+
+    function percentMarks(marks) {
+      return Math.round(totalMarks(marks) / subjects.length);
+    }
+
+    function normalizeMarks(marks = {}) {
+      return Object.fromEntries(subjects.map(subject => [
+        subject.key,
+        Number(marks[subject.key] || 0)
+      ]));
+    }
+
+    function cleanPhone(phone) {
+      return phone.replace(/\D/g, "");
+    }
+
+    function openWhatsApp(student, message) {
+      const phone = cleanPhone(student.phone);
+      if (!phone) {
+        addNotification("WhatsApp Not Opened", `${student.name} does not have a valid parent phone number.`, "pending");
+        return;
+      }
+      window.open(`https://wa.me/${phone}?text=${encodeURIComponent(message)}`, "_blank");
+    }
+
+    function attendanceMessage(student) {
+      return `*ATTENDANCE ALERT / उपस्थिति सूचना*
+
+*English:*
+Dear Parent, ${student.name} is marked absent from school today. Please contact the school office if you have any question.
+
+*हिंदी:*
+प्रिय अभिभावक, ${student.name} आज विद्यालय में अनुपस्थित है। यदि आपके पास कोई प्रश्न है तो कृपया विद्यालय कार्यालय से संपर्क करें।
+
+Thank you / धन्यवाद
+Smart School Portal`;
+    }
+
+    function feeMessage(student) {
+      const balance = Math.max(student.fee - student.paid, 0);
+      return `*FEE REMINDER / फीस अनुस्मारक*
+
+*English:*
+Dear Parent, this is a fee reminder for ${student.name}. The pending balance is Rs ${balance.toLocaleString("en-IN")}. Please pay it at the earliest.
+
+*हिंदी:*
+प्रिय अभिभावक, यह ${student.name} की फीस का अनुस्मारक है। बकाया राशि Rs ${balance.toLocaleString("en-IN")} है। कृपया इसे जल्द से जल्द जमा करें।
+
+Thank you / धन्यवाद
+Smart School Portal`;
+    }
+
+    function selectedReportStudent() {
+      const selectedId = Number(reportSelect.value || students[0]?.id);
+      return students.find(item => item.id === selectedId) || students[0];
+    }
+
+    function studentCell(student) {
+      return `
+        <div class="student">
+          <div class="avatar" style="background:${student.color}">${initials(student.name)}</div>
+          <div><strong>${student.name}</strong><span>${student.roll}</span></div>
+        </div>
+      `;
+    }
+
+    function renderStats() {
+      document.getElementById("totalStudents").textContent = students.length;
+      document.getElementById("presentCount").textContent = students.filter(student => student.attendance === "Present").length;
+      document.getElementById("absentCount").textContent = students.filter(student => student.attendance === "Absent").length;
+      document.getElementById("pendingFees").textContent = students.filter(student => feeStatus(student) !== "Paid").length;
+      document.getElementById("alertsSent").textContent = notifications.length;
+    }
+
+    function renderAttendance() {
+      attendanceRows.innerHTML = students.map(student => `
+        <tr>
+          <td>${studentCell(student)}</td>
+          <td>${student.className}</td>
+          <td>${student.phone}</td>
+          <td><span class="badge ${student.attendance.toLowerCase()}">${student.attendance}</span></td>
+          <td>
+            <div class="attendance-actions">
+              <button class="mini present" data-attendance="${student.id}" data-status="Present">Present</button>
+              <button class="mini absent" data-attendance="${student.id}" data-status="Absent">Absent</button>
+              <button class="mini delete" data-delete-student="${student.id}">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderFees() {
+      feeRows.innerHTML = students.map(student => {
+        const balance = student.fee - student.paid;
+        const status = feeStatus(student);
+        return `
+          <tr>
+            <td>${studentCell(student)}</td>
+            <td>Rs ${student.fee.toLocaleString("en-IN")}</td>
+            <td><input class="input" style="width:110px" type="number" min="0" value="${student.paid}" data-paid="${student.id}" aria-label="Paid amount for ${student.name}"></td>
+            <td>Rs ${Math.max(balance, 0).toLocaleString("en-IN")}</td>
+            <td><span class="badge ${status.toLowerCase()}">${status}</span></td>
+            <td>
+              <button class="mini" data-update-fee="${student.id}">Update Fee</button>
+              <button class="mini" data-fee-reminder="${student.id}">Send Reminder</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderMarks() {
+      marksRows.innerHTML = students.map(student => {
+        student.marks = normalizeMarks(student.marks);
+        const percent = percentMarks(student.marks);
+        const grade = gradeFromPercent(percent);
+        const statusClass = percent >= 50 ? "pass" : "fail";
+        return `
+          <tr>
+            <td>${studentCell(student)}</td>
+            ${subjects.map(subject => `<td><span class="mark-value">${student.marks[subject.key]}</span></td>`).join("")}
+            <td><strong>${totalMarks(student.marks)} / ${subjects.length * 100}</strong></td>
+            <td><span class="badge ${statusClass}">${grade}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderSelects() {
+      const options = students.map(student => `<option value="${student.id}">${student.name} - ${student.className}</option>`).join("");
+      studentSelect.innerHTML = options;
+      reportSelect.innerHTML = options;
+      editStudentSelect.innerHTML = options;
+      if (students.some(student => student.id === editingStudentId)) {
+        editStudentSelect.value = editingStudentId;
+      } else if (students[0]) {
+        editingStudentId = students[0].id;
+        editStudentSelect.value = editingStudentId;
+      }
+      fillStudentForm();
+    }
+
+    function fillStudentForm() {
+      const student = students.find(item => item.id === Number(editStudentSelect.value)) || students[0];
+      if (!student) return;
+      editingStudentId = student.id;
+      document.getElementById("editName").value = student.name;
+      document.getElementById("editRoll").value = student.roll;
+      document.getElementById("editClass").value = student.className;
+      document.getElementById("editPhone").value = student.phone;
+      document.getElementById("editFee").value = student.fee;
+      document.getElementById("editPaid").value = student.paid;
+      document.getElementById("editAttendance").value = student.attendance;
+    }
+
+    function blankStudentForm() {
+      editingStudentId = null;
+      editStudentSelect.value = "";
+      document.getElementById("studentForm").reset();
+      document.getElementById("editRoll").value = `R-${String(Date.now()).slice(-3)}`;
+      document.getElementById("editClass").value = "Class 6";
+      document.getElementById("editFee").value = 3000;
+      document.getElementById("editPaid").value = 0;
+      document.getElementById("editAttendance").value = "Present";
+      document.getElementById("editName").focus();
+    }
+
+    function nextStudentId() {
+      return students.length ? Math.max(...students.map(student => student.id)) + 1 : 1;
+    }
+
+    function renderNotifications() {
+      if (!notifications.length) {
+        notificationFeed.innerHTML = `<div class="empty">No notifications yet.</div>`;
+        return;
+      }
+
+      notificationFeed.innerHTML = notifications.map(note => `
+        <article class="notice">
+          <strong>${note.title}</strong>
+          <p>${note.message}</p>
+          <time>${note.time}</time>
+        </article>
+      `).join("");
+    }
+
+    function renderReport() {
+      const student = selectedReportStudent();
+      if (!student) {
+        reportOutput.innerHTML = `<div class="empty">Add a student to generate a report card.</div>`;
+        return;
+      }
+      student.marks = normalizeMarks(student.marks);
+      const percent = percentMarks(student.marks);
+      const grade = gradeFromPercent(percent);
+      student.marks = normalizeMarks(student.marks);
+      const rows = subjects.map(subject => {
+        const score = student.marks[subject.key];
+        return `
+        <div class="progress-row subject-row" style="--subject-color:${subject.color}">
+          <strong>${subject.label}</strong>
+          <div class="bar"><span style="width:${score}%"></span></div>
+          <span>${score}%</span>
+        </div>
+      `}).join("");
+
+      reportOutput.innerHTML = `
+        <div class="report-card">
+          <div class="report-top">
+            <div>
+              <h3>${student.name}</h3>
+              <span>${student.className} | Roll ${student.roll} | Academic Performance</span>
+            </div>
+            <div class="report-score">
+              ${grade}
+              <span style="display:block;font-size:13px;font-weight:600;color:#cbd8e8">${percent}% Overall</span>
+            </div>
+          </div>
+          <div class="report-body">
+            ${rows}
+            <div class="report-summary">
+              <div>Total Marks<strong>${totalMarks(student.marks)} / ${subjects.length * 100}</strong></div>
+              <div>Overall Result<strong>${percent}% - Grade ${grade}</strong></div>
+            </div>
+            <p class="report-note">A clear academic summary of the student's subject-wise performance and overall achievement.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function escapePdfText(text) {
+      return String(text).replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
+    }
+
+    function downloadReportPdf() {
+      const student = selectedReportStudent();
+      if (!student) return;
+      student.marks = normalizeMarks(student.marks);
+      const percent = percentMarks(student.marks);
+      const grade = gradeFromPercent(percent);
+      const lines = [
+        "SMART SCHOOL PORTAL",
+        "REPORT CARD",
+        "",
+        `Student Name: ${student.name}`,
+        `Roll Number: ${student.roll}`,
+        `Class: ${student.className}`,
+        "",
+        ...subjects.map(subject => `${subject.label}: ${student.marks[subject.key]}/100`),
+        "",
+        `Total Marks: ${totalMarks(student.marks)}/${subjects.length * 100}`,
+        `Overall Percentage: ${percent}%`,
+        `Grade: ${grade}`
+      ];
+
+      const contentLines = [
+        "BT",
+        "/F1 22 Tf",
+        "60 780 Td",
+        "(SMART SCHOOL PORTAL) Tj",
+        "/F1 15 Tf",
+        "0 -32 Td",
+        "(Academic Report Card) Tj",
+        "/F1 12 Tf"
+      ];
+
+      lines.slice(2).forEach(line => {
+        contentLines.push("0 -22 Td");
+        contentLines.push(`(${escapePdfText(line)}) Tj`);
+      });
+      contentLines.push("ET");
+
+      const stream = contentLines.join("\n");
+      const objects = [
+        "1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n",
+        "2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n",
+        "3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>\nendobj\n",
+        "4 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n",
+        `5 0 obj\n<< /Length ${stream.length} >>\nstream\n${stream}\nendstream\nendobj\n`
+      ];
+      let pdf = "%PDF-1.4\n";
+      const offsets = [0];
+      objects.forEach(object => {
+        offsets.push(pdf.length);
+        pdf += object;
+      });
+      const xrefStart = pdf.length;
+      pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+      offsets.slice(1).forEach(offset => {
+        pdf += `${String(offset).padStart(10, "0")} 00000 n \n`;
+      });
+      pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+      const blob = new Blob([pdf], { type: "application/pdf" });
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(blob);
+      link.download = `${student.name.replace(/\s+/g, "-")}-report-card.pdf`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+      addNotification("PDF Downloaded", `${student.name}'s report card PDF has been downloaded.`, "sent");
+    }
+
+    function renderAll(shouldSave = true) {
+      renderStats();
+      renderAttendance();
+      renderFees();
+      renderMarks();
+      renderSelects();
+      renderNotifications();
+      renderReport();
+      if (shouldSave) saveState();
+    }
+
+    document.addEventListener("click", event => {
+      const attendanceButton = event.target.closest("[data-attendance]");
+      const feeButton = event.target.closest("[data-fee-reminder]");
+      const updateFeeButton = event.target.closest("[data-update-fee]");
+      const deleteStudentButton = event.target.closest("[data-delete-student]");
+
+      if (deleteStudentButton) {
+        const id = Number(deleteStudentButton.dataset.deleteStudent);
+        const student = students.find(item => item.id === id);
+        if (!student || !confirm(`Delete ${student.name} from the student list?`)) return;
+        students = students.filter(item => item.id !== id);
+        editingStudentId = students[0]?.id || null;
+        addNotification("Student Deleted", `${student.name} has been removed from the portal.`, "pending");
+        renderAll();
+        return;
+      }
+
+      if (attendanceButton) {
+        const id = Number(attendanceButton.dataset.attendance);
+        const status = attendanceButton.dataset.status;
+        const student = students.find(item => item.id === id);
+        student.attendance = status;
+        if (status === "Absent") {
+          openWhatsApp(student, attendanceMessage(student));
+          addNotification("WhatsApp Attendance Alert", `${student.name} is marked absent today. WhatsApp message opened for ${student.phone}.`, "sent");
+        } else {
+          addNotification("Attendance Updated", `${student.name} is marked present for today.`, "sent");
+        }
+        renderAll();
+      }
+
+      if (feeButton) {
+        const id = Number(feeButton.dataset.feeReminder);
+        const student = students.find(item => item.id === id);
+        const balance = Math.max(student.fee - student.paid, 0);
+        openWhatsApp(student, feeMessage(student));
+        addNotification("Fee Reminder Sent", `WhatsApp reminder opened for ${student.name}'s parent. Pending balance: Rs ${balance.toLocaleString("en-IN")}.`, "pending");
+      }
+
+      if (updateFeeButton) {
+        const id = Number(updateFeeButton.dataset.updateFee);
+        const student = students.find(item => item.id === id);
+        const input = document.querySelector(`[data-paid="${id}"]`);
+        const paid = Number(input.value);
+        if (Number.isNaN(paid) || paid < 0) {
+          addNotification("Fee Not Updated", "Please enter a valid paid amount.", "pending");
+          return;
+        }
+        student.paid = paid;
+        addNotification("Fee Updated", `${student.name}'s paid amount is now Rs ${paid.toLocaleString("en-IN")}.`, "sent");
+        renderAll();
+      }
+    });
+
+    editStudentSelect.addEventListener("change", fillStudentForm);
+
+    document.getElementById("newStudent").addEventListener("click", blankStudentForm);
+
+    document.getElementById("studentForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const formStudent = {
+        name: document.getElementById("editName").value.trim(),
+        roll: document.getElementById("editRoll").value.trim(),
+        className: document.getElementById("editClass").value.trim(),
+        phone: document.getElementById("editPhone").value.trim(),
+        fee: Number(document.getElementById("editFee").value),
+        paid: Number(document.getElementById("editPaid").value),
+        attendance: document.getElementById("editAttendance").value
+      };
+
+      if (!formStudent.name || !formStudent.roll || !formStudent.className || !formStudent.phone || Number.isNaN(formStudent.fee) || Number.isNaN(formStudent.paid)) {
+        addNotification("Student Not Saved", "Please fill every student field correctly.", "pending");
+        return;
+      }
+
+      if (editingStudentId) {
+        const student = students.find(item => item.id === editingStudentId);
+        Object.assign(student, formStudent);
+        addNotification("Student Updated", `${student.name}'s profile has been updated.`, "sent");
+      } else {
+        const colors = ["#2764d8", "#188a56", "#0f7e89", "#b56b12", "#c53a3a", "#6d5bd0"];
+        const newStudent = {
+          id: nextStudentId(),
+          color: colors[students.length % colors.length],
+          marks: normalizeMarks(),
+          ...formStudent
+        };
+        students.push(newStudent);
+        editingStudentId = newStudent.id;
+        addNotification("Student Added", `${newStudent.name} has been added to the portal.`, "sent");
+      }
+
+      renderAll();
+    });
+
+    document.getElementById("deleteStudent").addEventListener("click", () => {
+      if (!students.length || !editingStudentId) return;
+      const student = students.find(item => item.id === editingStudentId);
+      if (!student) return;
+      students = students.filter(item => item.id !== editingStudentId);
+      editingStudentId = students[0]?.id || null;
+      addNotification("Student Deleted", `${student.name} has been removed from the portal.`, "pending");
+      renderAll();
+    });
+
+    document.getElementById("markAllPresent").addEventListener("click", () => {
+      students = students.map(student => ({ ...student, attendance: "Present" }));
+      addNotification("Daily Attendance Completed", "All students have been marked present for today.", "sent");
+      renderAll();
+    });
+
+    document.getElementById("sendAbsentAlerts").addEventListener("click", () => {
+      const absentStudents = students.filter(student => student.attendance === "Absent");
+      if (!absentStudents.length) {
+        addNotification("No Absent Students", "There are no absent students to notify right now.", "sent");
+        return;
+      }
+      absentStudents.forEach(student => {
+        openWhatsApp(student, attendanceMessage(student));
+        notifications.unshift(makeNotification("WhatsApp Attendance Alert", `${student.name} is absent today. WhatsApp message opened for ${student.phone}.`, "sent"));
+      });
+      notifications = notifications.slice(0, 12);
+      saveState();
+      renderNotifications();
+      renderStats();
+    });
+
+    document.getElementById("sendFeeReminders").addEventListener("click", () => {
+      const pendingStudents = students.filter(student => feeStatus(student) !== "Paid");
+      if (!pendingStudents.length) {
+        addNotification("Fee Status Clear", "Every student has paid the monthly fee.", "sent");
+        return;
+      }
+      pendingStudents.forEach(student => {
+        const balance = Math.max(student.fee - student.paid, 0);
+        openWhatsApp(student, feeMessage(student));
+        notifications.unshift(makeNotification("Automatic Fee Reminder", `${student.name} has Rs ${balance.toLocaleString("en-IN")} pending. WhatsApp reminder opened for ${student.phone}.`, "pending"));
+      });
+      notifications = notifications.slice(0, 12);
+      saveState();
+      renderNotifications();
+      renderStats();
+    });
+
+    document.getElementById("marksForm").addEventListener("submit", event => {
+      event.preventDefault();
+      const student = students.find(item => item.id === Number(studentSelect.value));
+      if (!student) {
+        addNotification("Marks Not Saved", "Please add a student first.", "pending");
+        return;
+      }
+      const values = subjects.map(subject => Number(document.getElementById(`${subject.key}Marks`).value));
+      if (values.some(value => Number.isNaN(value) || value < 0 || value > 100)) {
+        addNotification("Marks Not Saved", "Please enter marks from 0 to 100 for every subject.", "pending");
+        return;
+      }
+      student.marks = Object.fromEntries(subjects.map((subject, index) => [subject.key, values[index]]));
+      addNotification("Report Card Updated", `${student.name}'s marks are saved and the report card is ready.`, "sent");
+      renderAll();
+      reportSelect.value = student.id;
+      renderReport();
+    });
+
+    document.getElementById("loadSampleMarks").addEventListener("click", () => {
+      const student = students.find(item => item.id === Number(studentSelect.value));
+      if (!student) return;
+      student.marks = normalizeMarks(student.marks);
+      subjects.forEach(subject => {
+        document.getElementById(`${subject.key}Marks`).value = student.marks[subject.key];
+      });
+    });
+
+    document.getElementById("downloadPdf").addEventListener("click", downloadReportPdf);
+    document.getElementById("downloadPdfSide").addEventListener("click", downloadReportPdf);
+
+    document.getElementById("clearNotifications").addEventListener("click", () => {
+      notifications = [];
+      saveState();
+      renderNotifications();
+      renderStats();
+    });
+
+    reportSelect.addEventListener("change", renderReport);
+    document.getElementById("loginForm").addEventListener("submit", event => {
+      event.preventDefault();
+      loginUser();
+    });
+    document.getElementById("logoutButton").addEventListener("click", () => logoutUser());
+    document.getElementById("createUserButton").addEventListener("click", createAppUser);
+    document.getElementById("changePasswordButton").addEventListener("click", changeMyPassword);
+
+    document.addEventListener("click", async event => {
+      const viewButton = event.target.closest("[data-view-user]");
+      const resetButton = event.target.closest("[data-reset-user]");
+      const logoutButton = event.target.closest("[data-logout-user]");
+      const deleteButton = event.target.closest("[data-delete-user]");
+      try {
+        if (viewButton) await viewUserData(decodeURIComponent(viewButton.dataset.viewUser));
+        if (resetButton) await resetUserPassword(decodeURIComponent(resetButton.dataset.resetUser));
+        if (logoutButton) await forceLogoutUser(decodeURIComponent(logoutButton.dataset.logoutUser));
+        if (deleteButton) await deleteAppUser(decodeURIComponent(deleteButton.dataset.deleteUser));
+      } catch (error) {
+        alert(error.message);
+      }
+    });
+
+    window.addEventListener("load", checkServerSession);
+    setInterval(() => {
+      if (currentSessionToken) checkServerSession();
+    }, 5000);
+  </script>
+</body>
+</html>
