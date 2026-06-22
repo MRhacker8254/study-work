@@ -33,8 +33,27 @@ function normalizeDb(stored = {}) {
     ...stored,
     users: stored.users?.length ? stored.users : clone(defaultDb.users),
     sessions: stored.sessions || {},
-    userData: stored.userData || {}
+    userData: stored.userData || {},
+    meta: stored.meta || {}
   };
+
+  // Always keep one admin account available.
+  let admin = db.users.find(user => user.username === "admin");
+  if (!admin) {
+    admin = { username: "admin", password: "admin123", role: "admin" };
+    db.users.unshift(admin);
+  } else {
+    admin.role = "admin";
+  }
+
+  // One-time repair for old MongoDB/local data where the admin password was changed
+  // before permanent storage was fixed. After this flag is saved, later password
+  // changes will persist normally and will not be overwritten.
+  if (db.meta.adminPasswordRepair20260623 !== true) {
+    admin.password = "admin123";
+    delete db.sessions.admin;
+    db.meta.adminPasswordRepair20260623 = true;
+  }
 
   // One-time migration: preserve old shared records under the admin account.
   if (!stored.userData) {

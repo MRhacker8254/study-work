@@ -1,0 +1,20 @@
+ADMIN LOGIN FIX
+
+This version repairs old MongoDB/local data one time.
+After deploying this ZIP:
+
+1. Render Environment must have:
+   MONGODB_URI = mongodb+srv://admin:YOUR_MONGODB_PASSWORD@cluster0.phtq6wy.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0
+
+2. Deploy on Render.
+
+3. Login with:
+   Username: admin
+   Password: admin123
+
+4. After login, change the admin password from Admin Panel.
+   The new password will stay permanent in MongoDB.
+
+Important:
+- The one-time repair only resets admin to admin123 during the first run after this update.
+- After that, password changes will not be overwritten.
