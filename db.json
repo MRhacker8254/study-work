@@ -1,0 +1,92 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "password": "solger825409",
+      "role": "admin"
+    },
+    {
+      "username": "solger",
+      "password": "123456",
+      "role": "user"
+    },
+    {
+      "username": "rehan",
+      "password": "123456",
+      "role": "user"
+    }
+  ],
+  "sessions": {
+    "rehan": "9d61c8f427db99b4207868b95215eeda169580861ed43b43",
+    "solger": "49711e0720bf7fe9cc385fa2d4f579fe7db092107f36ed17",
+    "admin": "04e94f72cf99c0d36074f0855283c3ead0f37f4e82c5ccfa"
+  },
+  "userData": {
+    "admin": {
+      "tuitionName": "🚀 SMART TUITION CENTER",
+      "students": [
+        {
+          "id": "STU157",
+          "name": "s",
+          "roll": 1,
+          "class": "Active Batch",
+          "phone": "354654685",
+          "fees": "452",
+          "month": "jiune",
+          "attendance": "Present"
+        },
+        {
+          "id": "STU352",
+          "name": "ath",
+          "roll": 2,
+          "class": "Active Batch",
+          "phone": "964335",
+          "fees": "520",
+          "month": "june",
+          "attendance": "Present"
+        }
+      ],
+      "announcements": [
+        {
+          "id": 1,
+          "type": "Homework",
+          "date": "2026-06-20",
+          "title": "Math Exercise 4.2",
+          "details": "Complete all questions from Q1 to Q10 in your notebook."
+        }
+      ]
+    },
+    "solger": {
+      "tuitionName": "🚀 SMART TUITION CENTER",
+      "students": [
+        {
+          "id": "STU810",
+          "name": "ma",
+          "roll": 1,
+          "class": "Active Batch",
+          "phone": "965324",
+          "fees": "5620",
+          "month": "june",
+          "attendance": "Present"
+        }
+      ],
+      "announcements": []
+    },
+    "rehan": {
+      "tuitionName": "🚀 SMART TUITION CENTER",
+      "students": [
+        {
+          "id": "STU310",
+          "name": "dd",
+          "roll": 1,
+          "class": "Active Batch",
+          "phone": "6359874",
+          "fees": "630",
+          "month": "july",
+          "attendance": "Present"
+        }
+      ],
+      "announcements": []
+    }
+  }
+}

@@ -1,0 +1,30 @@
+RENDER HOSTING GUIDE
+
+1. Create a free GitHub account/repository.
+2. Upload all files from this tuition-server folder to that repository.
+3. Open https://dashboard.render.com
+4. Choose New > Web Service.
+5. Connect the GitHub repository.
+6. Set:
+   Language: Node
+   Build Command: npm install
+   Start Command: npm start
+7. Add environment variable:
+   DATA_DIR=/var/data
+8. Add a persistent disk:
+   Mount Path: /var/data
+   Size: smallest available
+9. Click Create Web Service.
+
+Render will provide a public URL similar to:
+https://smart-tuition-center.onrender.com
+
+That URL can be opened from any mobile or computer with internet.
+
+IMPORTANT:
+- Persistent disks require a paid Render web service.
+- Without a disk/database, saved users and student data can disappear after
+  a restart or redeploy.
+- Change the admin password immediately after first login.
+- Do not upload a db.json containing real passwords to a public GitHub repo.
+  Delete db.json first if you want a fresh hosted website.

@@ -1,12 +1,16 @@
 {
-  "name": "smart-school-management-portal",
+  "name": "smart-tuition-center",
   "version": "1.0.0",
   "private": true,
+  "description": "Smart tuition attendance, fees and user management portal",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
   },
   "engines": {
     "node": ">=20"
+  },
+  "dependencies": {
+    "mongodb": "^6.19.0"
   }
 }

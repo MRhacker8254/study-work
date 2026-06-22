@@ -1,0 +1,43 @@
+PERMANENT DATA FIX - MongoDB Atlas + Render
+
+Your old Render Free app used db.json. Render Free storage resets after restart, so users/passwords disappeared.
+This version saves all users, passwords, students, fees, attendance and announcements in MongoDB.
+
+1) Create MongoDB Atlas free database
+- Go to MongoDB Atlas
+- Create free M0 cluster
+- Database Access -> Add new user
+  Username example: smarttuition
+  Password: create a strong password
+- Network Access -> Add IP Address -> Allow access from anywhere: 0.0.0.0/0
+- Database -> Connect -> Drivers -> copy the connection string
+
+Connection string example:
+mongodb+srv://smarttuition:YOUR_PASSWORD@cluster0.xxxxx.mongodb.net/?retryWrites=true&w=majority
+
+2) Upload this updated project to GitHub
+Upload all files and replace old server.js and package.json.
+
+3) Render settings
+Build Command:
+npm install
+
+Start Command:
+npm start
+
+Environment Variables:
+Key: MONGODB_URI
+Value: your MongoDB connection string
+
+Optional:
+Key: MONGODB_DB
+Value: smart_tuition
+
+Do NOT use DATA_DIR=/var/data on Render Free.
+
+4) Redeploy
+Render -> Manual Deploy -> Clear build cache & deploy.
+
+5) Login
+Default admin login is admin / admin123 only if MongoDB database is empty.
+After changing admin password, it will stay permanent in MongoDB.
